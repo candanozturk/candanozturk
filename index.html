@@ -98,9 +98,7 @@
   /* Text pages */
   .text { max-width: 640px; }
   .text p { margin-bottom: 1.4em; font-size: 16px; }
-  .facts { list-style: none; margin: 0 0 2em; }
-  .facts li { position: relative; padding-left: 24px; margin-bottom: .6em; font-size: 16px; }
-  .facts li::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
+  .text .intro { margin-bottom: 2em; }
   .bio-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
   .portrait { background: var(--placeholder); aspect-ratio: 4 / 5; overflow: hidden; }
   .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -263,19 +261,9 @@ const WORKS = [
 
 /* ---- BIOGRAPHY TEXT ---- */
 const BIO = {
-  en: `<ul class="facts">
-         <li>Born 1988 in Ankara, Turkey</li>
-         <li>Lives and works in Germany</li>
-         <li>BA in Painting, Dokuz Eylül University, Izmir (2010)</li>
-         <li>MA in Fine Arts / Painting, University of the Arts Bremen (HfK), class of Prof. Katrin von Maltzahn (2018)</li>
-       </ul>
+  en: `<p class="intro">Born 1988 in Ankara<br>Lives and works in Bremen</p>
        <p>Works have been shown in Istanbul, Izmir, Dubai and Bremen, among other places, and are part of the Soho House Collection, the Taviloğlu Collection and private collections. In 2026, Öztürk was nominated for the 49th Bremer Förderpreis für Bildende Kunst and received a recognition in the Kunst am Bau competition for the Customs Office Soltau (BIMA).</p>`,
-  de: `<ul class="facts">
-         <li>Geboren 1988 in Ankara, Türkei</li>
-         <li>Lebt und arbeitet in Deutschland</li>
-         <li>BA in Malerei, Dokuz Eylül Universität Izmir (2010)</li>
-         <li>MA in Freie Kunst / Malerei, Hochschule für Künste Bremen (HfK), Klasse Prof. Katrin von Maltzahn (2018)</li>
-       </ul>
+  de: `<p class="intro">Geboren 1988 in Ankara<br>Lebt und arbeitet in Bremen</p>
        <p>Arbeiten wurden unter anderem in Istanbul, Izmir, Dubai und Bremen gezeigt und befinden sich in der Soho House Collection, der Taviloğlu Collection und in privaten Sammlungen. 2026 wurde Öztürk für den 49. Bremer Förderpreis für Bildende Kunst nominiert und erhielt eine Anerkennung im Kunst-am-Bau-Wettbewerb für das Zollamt Soltau (BIMA).</p>`
 };
 
