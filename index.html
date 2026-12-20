@@ -110,6 +110,7 @@
   .contact-list .label { color: var(--muted); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; margin-top: 2em; }
   .contact-list a { border-bottom: 1px solid var(--line); }
   .contact-list a:hover { border-color: var(--text); }
+  #studio { white-space: pre-line; }
 
   footer { text-align: center; color: var(--muted); font-size: 11px; letter-spacing: .16em; padding: 40px 20px; border-top: 1px solid var(--line); }
   footer a { margin: 0 10px; }
@@ -184,8 +185,7 @@
   <section class="page" id="page-contact">
     <h1 data-i18n="nav_contact">Contact</h1>
     <div class="text contact-list">
-      <p data-i18n="contact_intro">For inquiries about works, exhibitions or commissions, please get in touch.</p>
-      <p class="label">E-mail</p>
+      <p class="label" style="margin-top:0">E-mail</p>
       <p><a id="mail" href="#"></a></p>
       <p class="label">Instagram</p>
       <p><a id="insta" href="#" target="_blank" rel="noopener"></a></p>
@@ -223,12 +223,12 @@
 const SITE = {
   email: "candanoozturk@gmail.com",         // <- your e-mail
   instagram: "candanoozturk",               // <- without the @
-  studio: "Sebaldsbrücker Bf 1",            // <- your city / studio
+  studio: "Zum Sebaldsbrücker Bhf 1\n28309 Bremen",  // <- studio address (\n = new line)
   heroImage: "",                            // e.g. "images/hero.jpg" (leave "" for a blank frame)
   portrait: "",                             // e.g. "images/candan.jpg"
   impressum: {                              // legally required in Germany
     name: "Candan Öztürk",
-    address: "Sebaldsbrücker Bf 1",
+    address: "Zum Sebaldsbrücker Bhf 1, 28309 Bremen",
     email: "candanoozturk@gmail.com"
   }
 };
