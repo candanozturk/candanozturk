@@ -60,14 +60,13 @@
   .hero .more { display: inline-block; margin-top: 32px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; border-bottom: 1px solid var(--text); padding-bottom: 3px; }
 
   /* Works */
-  /* All works in a row have the same height; width follows each image's own proportions */
-  :root { --work-h: 520px; }
-  .grid { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 32px; }
-  .work { flex: 0 0 auto; cursor: pointer; }
-  .work .frame { background: var(--placeholder); overflow: hidden; }
-  .work img { height: var(--work-h); width: auto; display: block; transition: opacity .3s; }
+  /* Works: even grid of square cells; each painting is shown whole (never cropped) */
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 24px; }
+  .work { cursor: pointer; }
+  .work .frame { aspect-ratio: 1 / 1; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .work img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; transition: opacity .3s; }
   .work:hover img { opacity: .88; }
-  .work .ph { height: var(--work-h); background: var(--placeholder); }
+  .work .ph { width: 100%; aspect-ratio: 1 / 1; background: var(--placeholder); }
   .work .cap { margin-top: 14px; font-size: 13px; }
   .work .cap span { display: block; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
 
@@ -123,9 +122,10 @@
     .lang { padding-left: 0; border-left: 0; }
     main { padding: 0 20px 60px; }
     .bio-wrap { grid-template-columns: 1fr; gap: 32px; }
-    .grid { flex-direction: column; align-items: stretch; }
-    .work img { height: auto; width: 100%; }
-    .work .ph { height: auto; width: 100%; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 28px 14px; }
+  }
+  @media (min-width: 761px) and (max-width: 1000px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
   }
 </style>
 </head>
