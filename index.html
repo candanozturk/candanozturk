@@ -63,8 +63,8 @@
   /* Works: even grid of square cells; images fill the cell (slightly cropped), full image shows in the lightbox */
   .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
   .work { cursor: pointer; }
-  .work .frame { aspect-ratio: 1 / 1; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  .work img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .3s; }
+  .work .frame { position: relative; aspect-ratio: 1 / 1; background: #fff; overflow: hidden; }
+  .work img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .3s; }
   .work:hover img { opacity: .88; }
   .work .ph { width: 100%; aspect-ratio: 1 / 1; background: var(--placeholder); }
   .work .cap { display: none; } /* caption shows only in the lightbox */
@@ -266,7 +266,7 @@ const WORKS = [
   { cat: "recent", img: "IMG_3568.jpeg", ratio: "51/37", year: 2025,
     title: { en: "Ludwigshafen", de: "Ludwigshafen" },
     info:  { en: "2025 · Acrylic on cotton · 51 × 37 cm", de: "2025 · Acryl auf Baumwolle · 51 × 37 cm" } },
-  { cat: "recent", img: "IMG_0052.jpeg", ratio: "63/52", year: 2025,
+  { cat: "recent", img: "IMG_1041.jpeg", ratio: "63/52", year: 2025,
     title: { en: "Der Flug", de: "Der Flug" },
     info:  { en: "2025 · Acrylic on cotton · 63 × 52 cm", de: "2025 · Acryl auf Baumwolle · 63 × 52 cm" } }
 ];
@@ -409,7 +409,7 @@ function renderWorksView() {
   $("#catTitle").textContent = cat.title[lang];
   $("#grid").innerHTML = WORKS.map((w, idx) => ({ w, idx })).filter(o => o.w.cat === cat.id).map(({ w, idx }) => {
     const media = w.img
-      ? `<div class="frame"><img src="images/${w.img}" alt="${w.title[lang]}" loading="lazy"></div>`
+      ? `<div class="frame"><img src="images/${w.img}" alt="" loading="lazy" onerror="this.style.display='none'"></div>`
       : `<div class="ph" style="aspect-ratio:${w.ratio || "4/5"}"></div>`;
     return `<div class="work" data-idx="${idx}">${media}
       <div class="cap">${w.title[lang]}<span>${w.info[lang]}</span></div></div>`;
